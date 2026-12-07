@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="The world’s most widely used web app scanner. Free and open source. ZAP is a community project actively maintained by a dedicated international team, and a GitHub Top 1000 project.">
+  
+    
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.zaproxy.org/blog/2026-12-07-zap-updates-november-2026/images/zapbot-monthly-updates.png">
+  <meta name="twitter:title" content="ZAP Updates - November 2026">
+  <meta name="twitter:description" content="ZAP 2.17.1 brings signed Windows and macOS releases, the Authentication Helper can now use AI to work out how to log in, a new community add-on intercepts all Android traffic, and ZAP can detect NGINX2Root vulnerable nginx servers.">
+
+    <meta property="og:url" content="/blog/2026-12-07-zap-updates-november-2026/">
+  <meta property="og:site_name" content="ZAP">
+  <meta property="og:title" content="ZAP Updates - November 2026">
+  <meta property="og:description" content="ZAP 2.17.1 brings signed Windows and macOS releases, the Authentication Helper can now use AI to work out how to log in, a new community add-on intercepts all Android traffic, and ZAP can detect NGINX2Root vulnerable nginx servers.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-12-07T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-07T00:00:00+00:00">
+    <meta property="article:tag" content="Blog">
+    <meta property="article:tag" content="Update">
+    <meta property="og:image" content="https://www.zaproxy.org/blog/2026-12-07-zap-updates-november-2026/images/zapbot-monthly-updates.png">
+
+  
+  
+  <meta data-pagefind-meta="title[content]" content="ZAP Updates - November 2026">
+  <title>ZAP &ndash; ZAP Updates - November 2026</title>
+
+  <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon" />
+  <link href="https://fonts.googleapis.com/css?family=Quicksand:500,700" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Istok+Web|Open+Sans:400,700|Rubik&display=swap" rel="stylesheet">
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDLGW1172L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JDLGW1172L');
+  </script>
+  
+  
+  
+    <link href="/main.5c3dd8.css" rel="stylesheet">
+  
+</head>
+<body>
+<div id="page-container">
+ <div id="content-wrap">
+  <header class="site-header">
+    <div class="wrapper flex jc-sb ai-c">
+    <div class="flex">
+        <nav class="site-nav" role="navigation">
+        <a href="/" aria-label="return to landing page" class="logo">
+            <img src = "/img/zap-by-checkmarx.svg" height="65px" alt="ZAP By Checkmarx"/>
+        </a>
+        </nav>
+    </div>
+    <div class="nav-content flex">
+      <nav class="site-nav" role="navigation">
+        <div class="hamburger-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+        </div>
+        <input class="hamburger-click" aria-label="toggle site menu" aria-controls="primary-menu" type="checkbox" />
+        <ul id="primary-menu" class="flex">
+          
+          
+            
+              <li class="">
+                  <a href="/blog/" title="Blog page">
+                  Blog
+                </a>
+              </li>
+            
+          
+            
+              <li class="">
+                  <a href="/videos/" title="Videos page">
+                  Videos
+                </a>
+              </li>
+            
+          
+            
+              <li class="">
+                  <a href="/docs/" title="Documentation page">
+                  Documentation
+                </a>
+              </li>
+            
+          
+            
+              <li class="">
+                  <a href="/community/" title="Community page">
+                  Community
+                </a>
+              </li>
+            
+          
+          <li id="search-menu">
+            <a class="toggler" href="#">
+              <img height="20" width="20" src="/img/search.svg" alt="Search icon"/>
+            </a>
+  
+            <form data-no-csrf action="/search">
+              <input type="text" name="q" placeholder="Search ..." style="width: 100%" />
+            </form>
+          </li>
+        </ul>
+      </nav>
+      <div class="download-button">
+        <a id="cta-download" href="/download/" class="button button--orange">Download</a>
+      </div>
+      <div class="social-links header-social">
+        <ul class="flex ai-c no-list-style m-10 px-20">
+          <li>
+            <a href="https://github.com/zaproxy" aria-label="Go to ZAP's GitHub repo"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.36 18.88"><path d="M9.68 0a9.68 9.68 0 0 0-3.06 18.86c.48.09.64-.21.64-.46v-1.8C4.57 17.18 4 15.45 4 15.45A2.57 2.57 0 0 0 2.93 14c-.88-.6.07-.59.07-.59a2 2 0 0 1 1.48 1 2.06 2.06 0 0 0 2.82.8A2 2 0 0 1 7.91 14c-2.15-.29-4.41-1.12-4.41-4.83a3.72 3.72 0 0 1 1-2.59A3.53 3.53 0 0 1 4.59 4s.82-.26 2.67 1a9 9 0 0 1 4.84 0c1.9-1.25 2.66-1 2.66-1a3.49 3.49 0 0 1 .1 2.57 3.71 3.71 0 0 1 1 2.59c0 3.72-2.26 4.54-4.42 4.78a2.3 2.3 0 0 1 .67 1.79v2.67c0 .25.15.56.64.46A9.68 9.68 0 0 0 9.68 0z" fill="#00549e"/></svg></a>
+          </li>
+          <li>
+              <a href="https://twitter.com/zaproxy" aria-label="Follow ZAP on Twitter"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.36 15.73"><path d="M19.36 1.86a8 8 0 0 1-2.28.63 3.94 3.94 0 0 0 1.74-2.2 7.53 7.53 0 0 1-2.52 1 4 4 0 0 0-6.77 3.59A11.29 11.29 0 0 1 1.35.73 4 4 0 0 0 2.58 6a3.91 3.91 0 0 1-1.8-.5A4 4 0 0 0 4 9.48a4 4 0 0 1-1.79.06 4 4 0 0 0 3.67 2.76A8 8 0 0 1 0 14a11.32 11.32 0 0 0 6.09 1.78A11.24 11.24 0 0 0 17.38 3.92a8.08 8.08 0 0 0 1.98-2.06z" fill="#00549e"/></svg></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+  <div data-pagefind-body>
+  
+
+<section class="bolt-header">
+  <div class="wrapper py-20">
+    <h1 class="text--white">ZAP Updates - November 2026</h1>
+  </div>
+</section>
+
+<div class="wrapper py-70" data-kind="page">
+    <div class="flex latest-versions">
+      <article class="col-2-3 pr-30 content single-post">
+          <div class="breadcrumbs">
+              <a href="/blog/">The ZAP Blog</a>
+          </div>
+
+          <main class="post-content">
+            <section class="p-10 bg--blue-lightest mb-10 mt-10 smaller-text text--blue-dark">
+              Posted <span class="post-date">Monday December 7, 2026</span>
+              <span class="word-count fl-r"> 1263 Words </span>
+            </section>
+            
+            
+            
+            
+<h2 id="highlights">Highlights <a class="header-link" href="#highlights"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+
+<h3 id="zap-2171---signed-windows-and-macos-releases">ZAP 2.17.1 - Signed Windows and macOS Releases <a class="header-link" href="#zap-2171---signed-windows-and-macos-releases"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h3>
+<p>ZAP 2.17.1 is a security release which updates the JRE bundled with the macOS releases to fix CVE-2026-114938 (Java4Shell).
+It is also the first ZAP release with <strong>signed Windows and macOS packages</strong>, something that was first requested back in 2017.
+That means no more SmartScreen warnings or Gatekeeper workarounds when installing ZAP.
+See <a href="/blog/2026-11-29-zap-2-17-1/">ZAP 2.17.1</a>.
+The signing has also meant that <a href="/blog/2026-12-02-zap-on-the-microsoft-store/">ZAP is now on the Microsoft Store</a> and is back on Homebrew.</p>
+
+<h3 id="ai-assisted-authentication">AI Assisted Authentication <a class="header-link" href="#ai-assisted-authentication"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h3>
+<p>The <a href="/docs/desktop/addons/authentication-helper/">Authentication Helper</a> add-on (v0.44.0) has a new AI Assisted Authentication method
+which uses an LLM, via the <a href="/docs/desktop/addons/llm-support/">LLM Support</a> add-on, to drive the browser and work out how to log in.
+It only needs to be run once: ZAP records the successful actions, generates a Zest script and switches your context to Client Script Authentication,
+so subsequent logins are fast, repeatable and do not involve the LLM. Your credentials are never sent to the LLM.
+It is also supported in the Automation Framework (v0.62.0).
+See <a href="/blog/2026-11-03-ai-assisted-authentication/">AI Assisted Authentication</a>.</p>
+
+<h3 id="intercepting-all-android-traffic-with-zaptun">Intercepting all Android Traffic with zaptun <a class="header-link" href="#intercepting-all-android-traffic-with-zaptun"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h3>
+<p><a href="/docs/desktop/addons/zaptun-android-interception/">zaptun</a> is a new community add-on by David Araújo, available from the
+<a href="/addons/#addon-zaptun">ZAP Marketplace</a>, which captures all of the traffic from an Android emulator or rooted device with one click.
+It uses a VPN rather than a proxy, so apps that ignore the system proxy can&rsquo;t hide from you, and it injects ZAP&rsquo;s root CA into the system store for you.
+See <a href="/blog/2026-11-10-intercepting-android-traffic/">Intercepting all Android traffic with ZAP</a>.</p>
+
+<h3 id="detecting-vulnerable-nginx-and-apache-http-servers">Detecting Vulnerable nginx and Apache HTTP Servers <a class="header-link" href="#detecting-vulnerable-nginx-and-apache-http-servers"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h3>
+<p>The passive <em>Server Side Technology Version with Known Vulnerabilities</em> rule, which we introduced last month for PHP, now also checks
+Apache HTTP Server (Passive scanner rules v78) and nginx (v79) versions, including the five NGINX2Root vulnerabilities.
+As with PHP, no extra requests are sent.
+See <a href="/blog/2026-11-19-detecting-vulnerable-nginx-with-zap/">Detecting Vulnerable nginx Servers with ZAP</a>.</p>
+
+<h2 id="ongoing-work">Ongoing Work <a class="header-link" href="#ongoing-work"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+
+<h3 id="global-scan-policy-manager">Global Scan Policy Manager <a class="header-link" href="#global-scan-policy-manager"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h3>
+<p>The <a href="/blog/2026-10-01-zap-updates-september-2026/#global-scan-policy-manager">Global Scan Policy Manager</a> now has a Rule Set UI,
+supports nested and shared categories, and can be used to control the active scan as well as the passive scan.
+The initial GSPM API has been released in the Common Library add-on (v1.45.0).
+It is still only available when running ZAP from source, but we are working on making it available in the weekly releases.</p>
+
+<h3 id="automation-framework-batch-plans">Automation Framework Batch Plans <a class="header-link" href="#automation-framework-batch-plans"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h3>
+<p>The Automation Framework add-on has a new Batch tab which runs all (or one) of the plans in a directory, stopping at the first failure,
+and optionally starting a new session for each plan. The new <code>-autorundir</code> command line option does the same thing from the command line,
+writing a summary and failing if any plan fails. These have not been released yet.</p>
+
+<h3 id="shadow-dom-support-in-zest">Shadow DOM Support in Zest <a class="header-link" href="#shadow-dom-support-in-zest"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h3>
+<p><a href="https://github.com/zaproxy/zest">Zest</a> 0.37.0 supports elements in open and closed (and nested) shadow roots,
+so client scripts recorded against apps using web components should now replay correctly.
+Support for this in the Zest add-on has been merged and will be included in its next release.</p>
+
+<h2 id="new-contributors">New Contributors <a class="header-link" href="#new-contributors"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>A very warm welcome to the people who started to contribute to ZAP this month!</p>
+<ul>
+<li><a href="https://github.com/dhanushbs10">dhanushbs10</a></li>
+<li><a href="https://github.com/VISHNU0906">VISHNU0906</a></li>
+<li><a href="https://github.com/yetanotherqubick">yetanotherqubick</a></li>
+<li><a href="https://github.com/delaysystem">delaysystem</a></li>
+<li><a href="https://github.com/naveen-elayaraja">naveen-elayaraja</a></li>
+<li><a href="https://github.com/atharv1205">atharv1205</a></li>
+<li><a href="https://github.com/PiyushSatyarthi">PiyushSatyarthi</a></li>
+<li><a href="https://github.com/enesbaldemir">enesbaldemir</a></li>
+<li><a href="https://github.com/MidnightBleauu">MidnightBleauu</a></li>
+<li><a href="https://github.com/Vansh170707">Vansh170707</a></li>
+<li><a href="https://github.com/spidervirus">spidervirus</a></li>
+<li><a href="https://github.com/vineoy">vineoy</a></li>
+<li><a href="https://github.com/Tanishq-Choudhary">Tanishq-Choudhary</a></li>
+<li><a href="https://github.com/emad-aleryani">emad-aleryani</a></li>
+</ul>
+
+<h2 id="github-pulse">GitHub Pulse <a class="header-link" href="#github-pulse"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>Here are some statistics for the two main ZAP repositories:</p>
+<p><a href="https://github.com/zaproxy/zaproxy/pulse/monthly">zaproxy</a><br>
+Excluding merges, 13 authors have pushed 27 commits to main and 51 commits to all branches. On main, 47 files have changed and there have been 1,641 additions and 458 deletions.</p>
+<p><a href="https://github.com/zaproxy/zap-extensions/pulse/monthly">zap-extensions</a><br>
+Excluding merges, 12 authors have pushed 86 commits to main and 86 commits to all branches. On main, 987 files have changed and there have been 41,538 additions and 4,344 deletions.</p>
+<p>A total of <a href="https://github.com/search?q=org%3Azaproxy+type%3Apr+-author%3Azapbot+-author%3Aapp%2Fdependabot+sort%3Aupdated-asc+closed%3A2026-11+is%3Amerged&amp;type=pullrequests">82 human PRs were merged</a> on the ZAP repos.</p>
+
+<h2 id="released-add-ons---full-changelog">Released Add-ons - Full Changelog <a class="header-link" href="#released-add-ons---full-changelog"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>In November 2026, we released updated versions of 13 add-ons:</p>
+
+<h5 id="authentication-helper">Authentication Helper</h5>
+<p><strong>v0.44.0</strong><br>
+Added</p>
+<ul>
+<li>AI Assisted Authentication</li>
+<li>Record requests whose sending failed (for example DNS failure) in the diagnostics, with a synthetic response describing the failure reason, when the network add-on supports it.</li>
+<li>Support for the Authentication Report with OAuth2.</li>
+</ul>
+<p>Changed</p>
+<ul>
+<li>The Authentication Tester dialog now remembers the last authentication method used and selects it by default next time it&rsquo;s opened.</li>
+<li>With the <code>auth_on_failure</code> diagnostics type, the last step is also retained (with its screenshot), not just the error step.</li>
+</ul>
+<p>Fixed</p>
+<ul>
+<li>Handle cookies without a value in Header Based Session Management.</li>
+</ul>
+
+<h5 id="automation-framework">Automation Framework</h5>
+<p><strong>v0.62.0</strong><br>
+Added</p>
+<ul>
+<li>Support for AI assisted authentication.</li>
+</ul>
+<p>Fixed</p>
+<ul>
+<li>Typos in help content.</li>
+</ul>
+
+<h5 id="client-side-integration">Client Side Integration</h5>
+<p><strong>v0.35.0</strong><br>
+Added</p>
+<ul>
+<li>Notify when browser is ready, once everything that runs on browser launch (e.g. authentication) has completed.</li>
+<li>Added method to get the user the scan is run as.</li>
+</ul>
+<p>Fixed</p>
+<ul>
+<li>Typos in help content.</li>
+</ul>
+
+<h5 id="common-library">Common Library</h5>
+<p><strong>v1.45.0</strong><br>
+Added</p>
+<ul>
+<li>Initial Global Scan Policy Manager API.</li>
+</ul>
+<p>Changed</p>
+<ul>
+<li>Update dependencies.</li>
+<li>Maintenance changes.</li>
+<li>Updated Alert Tag and generic vulnerability links aligning with recent OWASP website changes.</li>
+</ul>
+<p>Fixed</p>
+<ul>
+<li>Honour the Max-Age attribute, which takes precedence over Expires, when checking if a cookie is expired (Issue 9560).</li>
+<li>Fix Dice&rsquo;s coefficient implementation, previously strings differing only in their last character could be reported as fully similar (Issue 9568).</li>
+</ul>
+
+<h5 id="llm-support">LLM Support</h5>
+<p><strong>v0.3.0</strong><br>
+Fixed</p>
+<ul>
+<li>Support Google Gemini thought_signature in function call history (Issue 9530).</li>
+</ul>
+<p><strong>v0.2.0</strong><br>
+Fixed</p>
+<ul>
+<li>Use ZAP&rsquo;s networking instead of Java&rsquo;s when importing OpenAPI definitions from URLs (Issue 8987).</li>
+</ul>
+
+<h5 id="linux-webdrivers">Linux WebDrivers</h5>
+<p><strong>v236</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 158.0.8127.88.</li>
+</ul>
+<p><strong>v235</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 158.0.8127.36.</li>
+</ul>
+<p><strong>v234</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 157.0.8103.78.</li>
+</ul>
+<p><strong>v233</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 157.0.8103.50.</li>
+</ul>
+<p><strong>v232</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 157.0.8103.38.</li>
+</ul>
+
+<h5 id="network">Network</h5>
+<p><strong>v0.33.0</strong><br>
+Fixed</p>
+<ul>
+<li>Do not resolve host names locally when using a SOCKSv5 proxy with remote DNS resolution, regressed since the HTTP client update in version 0.30.0.</li>
+<li>Typos in help content.</li>
+</ul>
+
+<h5 id="passive-scanner-rules">Passive scanner rules</h5>
+<p><strong>v79</strong><br>
+Added</p>
+<ul>
+<li>The Server Side Technology Version with Known Vulnerabilities scan rule now also detects nginx versions with known vulnerabilities.</li>
+</ul>
+<p>Changed</p>
+<ul>
+<li>The Content Security Policy scan rule now also reports a missing or wildcard <code>base-uri</code> directive.</li>
+<li>Updated the Apache HTTP Server known vulnerabilities, and replaced non-breaking spaces in their descriptions.</li>
+</ul>
+<p>Fixed</p>
+<ul>
+<li>Viewstate scan rule: reduce false positives for IP addresses, no longer matching assembly version numbers (e.g. <code>Version=12.0.0.0</code>), invalid addresses (e.g. <code>999.999.999.999</code>) or parts of longer dotted number sequences.</li>
+</ul>
+<p><strong>v78</strong><br>
+Changed</p>
+<ul>
+<li>Maintenance changes.</li>
+<li>Update dependency.</li>
+<li>Server Side Technology Version with Known Vulnerabilities scan rule to also check for Apache HTTP Server versions against the httpd project&rsquo;s CVE records.</li>
+</ul>
+
+<h5 id="retirejs">Retire.js</h5>
+<p><strong>v0.69.0</strong><br>
+Changed</p>
+<ul>
+<li>Maintenance changes.</li>
+<li>Updated with upstream retire.js pattern changes.</li>
+</ul>
+<p><strong>v0.68.0</strong><br>
+Changed</p>
+<ul>
+<li>Updated with upstream retire.js pattern changes.</li>
+</ul>
+
+<h5 id="selenium">Selenium</h5>
+<p><strong>v15.62.0</strong><br>
+Changed</p>
+<ul>
+<li>Update Selenium to version 4.54.0.</li>
+</ul>
+<p><strong>v15.61.0</strong><br>
+Added</p>
+<ul>
+<li>Notify when browser is ready, once all of the launch hooks and synchronous scripts have completed.</li>
+</ul>
+<p>Changed</p>
+<ul>
+<li>Update Selenium to version 4.53.0.</li>
+</ul>
+<p><strong>v15.60.0</strong><br>
+Changed</p>
+<ul>
+<li>Update Selenium to version 4.52.0.</li>
+</ul>
+<p>Fixed</p>
+<ul>
+<li>Prevent an error on start up when the Firefox profiles directory cannot be read (e.g. due to a permissions issue), which could prevent other add-ons from loading.</li>
+</ul>
+
+<h5 id="technology-detection">Technology Detection</h5>
+<p><strong>v21.59.0</strong><br>
+Changed</p>
+<ul>
+<li>Updated with enthec upstream icon and pattern changes.</li>
+<li>Simple DOM patterns are now only attempted against HTML responses, like DOM patterns.</li>
+<li>HTML patterns are no longer attempted against JavaScript, CSS, or JSON responses.</li>
+<li>Improved performance on large responses by parsing the response once per scan instead of once per technology.</li>
+</ul>
+<p>Fixed</p>
+<ul>
+<li>Typos in help content.</li>
+<li>Match CSS patterns against the content of style elements instead of the whole response.</li>
+</ul>
+
+<h5 id="windows-webdrivers">Windows WebDrivers</h5>
+<p><strong>v237</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 158.0.8127.88.</li>
+</ul>
+<p><strong>v236</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 158.0.8127.36.</li>
+</ul>
+<p><strong>v235</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 157.0.8103.78.</li>
+</ul>
+<p><strong>v234</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 157.0.8103.50.</li>
+</ul>
+<p><strong>v233</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 157.0.8103.38.</li>
+</ul>
+
+<h5 id="macos-webdrivers">macOS WebDrivers</h5>
+<p><strong>v236</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 158.0.8127.88.</li>
+</ul>
+<p><strong>v235</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 158.0.8127.36.</li>
+</ul>
+<p><strong>v234</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 157.0.8103.78.</li>
+</ul>
+<p><strong>v233</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 157.0.8103.50.</li>
+</ul>
+<p><strong>v232</strong><br>
+Changed</p>
+<ul>
+<li>Update ChromeDriver to 157.0.8103.38.</li>
+</ul>
+
+          </main>
+          <div class="next-content bg--blue-lightest p-10">
+              
+                Previous <a class="previous" href="/blog/2026-12-02-zap-on-the-microsoft-store/"> ZAP is now on the Microsoft Store</a>
+              
+              
+          </div>
+      </article>
+      <aside class="col-1-3">
+        <section class="post-meta">
+          
+          
+          <div class="post-authors">
+            
+            
+              <section class="post-author-single flex p-10">
+                <div class="col-1-5">
+                  
+                  <img class="author-picture" src="/img/authors/zapbot_400x400.jpg" />
+                  
+                </div>
+                <div class="author-name col-4-5">
+                  
+                    <a href="/authors/zapbot/">ZAPbot</a>
+                  
+                  
+<a class="author-twitter" href="https://twitter.com/zaproxybot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+ @zaproxybot</a>
+
+
+                </div>
+              </section>
+          
+
+          <h4>Table of Contents</h4>
+          <nav id="TableOfContents">
+  <ul>
+    <li><a href="#highlights">Highlights</a>
+      <ul>
+        <li><a href="#zap-2171---signed-windows-and-macos-releases">ZAP 2.17.1 - Signed Windows and macOS Releases</a></li>
+        <li><a href="#ai-assisted-authentication">AI Assisted Authentication</a></li>
+        <li><a href="#intercepting-all-android-traffic-with-zaptun">Intercepting all Android Traffic with zaptun</a></li>
+        <li><a href="#detecting-vulnerable-nginx-and-apache-http-servers">Detecting Vulnerable nginx and Apache HTTP Servers</a></li>
+      </ul>
+    </li>
+    <li><a href="#ongoing-work">Ongoing Work</a>
+      <ul>
+        <li><a href="#global-scan-policy-manager">Global Scan Policy Manager</a></li>
+        <li><a href="#automation-framework-batch-plans">Automation Framework Batch Plans</a></li>
+        <li><a href="#shadow-dom-support-in-zest">Shadow DOM Support in Zest</a></li>
+      </ul>
+    </li>
+    <li><a href="#new-contributors">New Contributors</a></li>
+    <li><a href="#github-pulse">GitHub Pulse</a></li>
+    <li><a href="#released-add-ons---full-changelog">Released Add-ons - Full Changelog</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+          
+          <h4>Tags</h4>
+          <ul id="tags">
+           
+           <li> <a href="/tags/blog/">blog</a> </li>
+           
+           <li> <a href="/tags/update/">update</a> </li>
+           
+          </ul>
+          
+          </div>
+                    
+        </section>
+      </aside>
+    </div>
+</div>
+
+  </div>
+ </div>
+  <footer class="site-footer py-20 mt-20">
+  <div class="wrapper flex jc-sb">
+    <div class="flex ai-c">
+    <div class="footer-logo"><svg xmlns="http://www.w3.org/2000/svg" width="55px" viewBox="0 0 77.58 77.61"><path d="M49.48 21.64a3.46 3.46 0 0 1 .44 3 3.38 3.38 0 0 1-2.16 2.14l-1.17.38 10.74 13.56a3.39 3.39 0 0 1-1.83 5.41l-2 .5L68 65A37.78 37.78 0 0 0 39.85 2c-1.34 0-2.66.07-4 .2zM23.33 48.26a3.4 3.4 0 0 1 .45-6.09L25 41.7l-13.81-10a3.4 3.4 0 0 1 .62-5.86l.2-.09-5.47-3.84a37.79 37.79 0 0 0 55.32 48.6z" fill="#fff"/><path d="M67.84 69.48L49 45.59a.55.55 0 0 1 .28-.87l5.55-1.36a.58.58 0 0 0 .23-.13.48.48 0 0 0 .09-.11.62.62 0 0 0 .08-.24.58.58 0 0 0 0-.26.54.54 0 0 0-.07-.13L42.29 26.37a.75.75 0 0 1-.07-.12.55.55 0 0 1 .31-.74l4.35-1.4a.54.54 0 0 0 .26-.83L30.92.22a.5.5 0 0 0-.61-.22L.32 13a.55.55 0 0 0-.1.94l16.72 11.88a.52.52 0 0 1 .22.49.45.45 0 0 1-.09.26.48.48 0 0 1-.09.11l-.13.08-3.93 1.72a.55.55 0 0 0-.29.31v.13a.59.59 0 0 0 .22.5l8.62 6.22 8.61 6.21a.55.55 0 0 1 0 .87.57.57 0 0 1-.13.08l-5.11 2a.55.55 0 0 0-.28.75.56.56 0 0 0 .21.22l42.43 24.5a.53.53 0 0 0 .64-.79z" fill="#fff"/></svg></div>
+    <div class="footer-left">
+      <nav class="footer-nav">
+        <ul class="flex">
+        
+        
+          
+            <li class="ml-10"><a href="/blog/" title="Blog page">Blog</a></li>
+          
+        
+          
+            <li class="ml-10"><a href="/videos/" title="Videos page">Videos</a></li>
+          
+        
+          
+            <li class="ml-10"><a href="/community/" title="Community page">Community</a></li>
+          
+        
+          
+            <li class="ml-10"><a href="/docs/statistics/" title="Statistics page">Statistics</a></li>
+          
+        
+        </ul>
+      </nav>
+      
+
+
+
+  <div class="ml-10">
+    <a href="https://github.com/zaproxy/zaproxy-website/blob/main/site/content/blog/2026-12-07-zap-updates-november-2026/index.md">Edit on GitHub</a>
+  </div>
+
+    </div>
+  </div>
+
+    <div class="flex ai-c">
+      <span class="OutroFooter">
+      © Copyright 2026 the ZAP Dev Team</br>
+      ZAP by <a href="https://checkmarx.com" aria-label="Checkmarx">Checkmarx</a>
+      </span>
+      <ul class="flex footer-social">
+        <li>
+          <a href="https://github.com/zaproxy/" aria-label="Go to ZAP's GitHub repo"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.36 18.88"><path d="M9.68 0a9.68 9.68 0 0 0-3.06 18.86c.48.09.64-.21.64-.46v-1.8C4.57 17.18 4 15.45 4 15.45A2.57 2.57 0 0 0 2.93 14c-.88-.6.07-.59.07-.59a2 2 0 0 1 1.48 1 2.06 2.06 0 0 0 2.82.8A2 2 0 0 1 7.91 14c-2.15-.29-4.41-1.12-4.41-4.83a3.72 3.72 0 0 1 1-2.59A3.53 3.53 0 0 1 4.59 4s.82-.26 2.67 1a9 9 0 0 1 4.84 0c1.9-1.25 2.66-1 2.66-1a3.49 3.49 0 0 1 .1 2.57 3.71 3.71 0 0 1 1 2.59c0 3.72-2.26 4.54-4.42 4.78a2.3 2.3 0 0 1 .67 1.79v2.67c0 .25.15.56.64.46A9.68 9.68 0 0 0 9.68 0z" fill="#00549e"/></svg></a>
+        </li>
+        <li>
+            <a href="https://twitter.com/zaproxy" aria-label="Follow ZAP on Twitter"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.36 15.73"><path d="M19.36 1.86a8 8 0 0 1-2.28.63 3.94 3.94 0 0 0 1.74-2.2 7.53 7.53 0 0 1-2.52 1 4 4 0 0 0-6.77 3.59A11.29 11.29 0 0 1 1.35.73 4 4 0 0 0 2.58 6a3.91 3.91 0 0 1-1.8-.5A4 4 0 0 0 4 9.48a4 4 0 0 1-1.79.06 4 4 0 0 0 3.67 2.76A8 8 0 0 1 0 14a11.32 11.32 0 0 0 6.09 1.78A11.24 11.24 0 0 0 17.38 3.92a8.08 8.08 0 0 0 1.98-2.06z" fill="#00549e"/></svg></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+  
+  
+    <script src="/main.852449.js"></script>
+  
+</div>
+</body>
+</html>
