@@ -2022,8 +2022,45 @@
 <h2 id="html-pages">HTML Pages <a class="header-link" href="#html-pages"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 <p>A set of pages which store various types of data in localStorage and sessionStorage.</p>
 
+<h2 id="full-apps">Full Apps <a class="header-link" href="#full-apps"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>A set of more complete apps for testing ZAP functionality end-to-end.</p>
+
+<h2 id="random-pages">Random Pages <a class="header-link" href="#random-pages"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>Dynamically generated sites for testing scalability.</p>
+
 <h2 id="sequence-pages">Sequence Pages <a class="header-link" href="#sequence-pages"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 <p>A set of pages for testing the sequence add-on.</p>
+
+<h2 id="adding-your-own-test-apps">Adding Your Own Test Apps <a class="header-link" href="#adding-your-own-test-apps"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>Other add-ons can plug their own test apps into the server, so that they can live with the add-on they test. The add-on must depend on the dev add-on and, in its extension&rsquo;s <code>optionsLoaded()</code> (the server is created when the dev add-on is hooked), call:</p>
+<pre tabindex="0"><code>Control.getSingleton().getExtensionLoader().getExtension(ExtensionDev.class)
+        .getTestServer()
+        .ifPresent(server -&gt; server.addDirectory(&#34;auth&#34;, new MyAppDir(server, &#34;my-app&#34;)));
+</code></pre><p>The test server only exists when ZAP is run in dev mode, so nothing should be done if it is not present.</p>
+<p>Any missing parent directories are created, and the app is then available under <code>/auth/my-app/</code>.
+Its static files are read from <code>addOnData/dev/server/auth/my-app</code> in the ZAP home directory,
+which the add-on can populate by including them under <code>zapHomeFiles/addOnData/dev/server/auth/my-app</code>.
+The add-on should call <code>removeDirectory(&quot;auth/my-app&quot;)</code> when it is unloaded.</p>
+<p>Directories plugged in have their state reset, like all the other test apps, when ZAP&rsquo;s session changes.
+This only applies to state that has been registered: a directory or page that builds up state while it is used,
+for example the tokens it has issued, must register it using the <code>state()</code> method of <code>TestNode</code>,
+for example <code>private final Set</code> tokens = state(new HashSet&lt;&gt;());
+(there is also a version for maps), or <code>onReset(Runnable)</code> for state that is not a collection or a map.
+State that is not registered is not reset.</p>
+
+<h2 id="streaming-responses">Streaming Responses <a class="header-link" href="#streaming-responses"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>Pages can stream their responses, for responses which trickle in, are held open, or never finish. A <code>StreamPage</code> writes a chunked response, a chunk at a time, for a limited time. The time between the chunks and how long the response is open for can be changed per request with the <code>interval</code> and <code>duration</code> parameters, in milliseconds. For example it can be used for a document which trickles in, a server-sent events stream (<code>text/event-stream</code>), or a response which is held open without sending anything.</p>
+
+<h2 id="test-add-ons">Test Add-Ons <a class="header-link" href="#test-add-ons"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>Test apps should live in a <em>test add-on</em> next to the add-on they test, not in the dev add-on. To create one, add the directory <code>&lt;add-on&gt;Test</code> inside the directory of the add-on to test, for example <code>addOns/llm/llmTest</code>, and put the <code>src</code>, a <code>CHANGELOG.md</code> and an empty <code>&lt;add-on&gt;Test.gradle.kts</code> with just a comment in it. No other build configuration is needed, the build finds it and configures it from the add-on being tested and the dev add-on:</p>
+<ul>
+<li>it has the version <code>0.0.1</code>, the alpha status and a name and description based on the add-on being tested;</li>
+<li>it depends on the dev add-on and the add-on being tested, in the manifest and for compiling, as well as the add-ons they depend on.</li>
+</ul>
+<p>If it needs anything else, for example another test add-on, add it to the <code>&lt;add-on&gt;Test.gradle.kts</code> file, which can use the usual <code>zapAddOn</code> dependencies and manifest settings, and can override the defaults.</p>
+<p>The LLM test add-on (<code>addOns/llm/llmTest</code>) is the reference example.
+It provides a mock OpenAI compatible LLM at <code>/llm/mock/v1</code>, which other test add-ons can extend with their own rule sets, see its <code>README.md</code>.
+Build one with <code>./gradlew :addOns:llm:llmTest:jarZapAddOn</code> or copy it with <code>cZAO</code>, and run ZAP with <code>-dev</code>.</p>
 
         </div>
       </div>

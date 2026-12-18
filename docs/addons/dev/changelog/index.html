@@ -136,9 +136,42 @@
 <p>All notable changes to this add-on will be documented in this file.</p>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>.</p>
 
-<h2 id="0100---2025-05-15"><a href="https://github.com/zaproxy/zap-extensions/releases/dev-v0.10.0">0.10.0</a> - 2025-05-15 <a class="header-link" href="#0100---2025-05-15"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<h2 id="0110---2026-12-18"><a href="https://github.com/zaproxy/zap-extensions/releases/dev-v0.11.0">0.11.0</a> - 2026-12-18 <a class="header-link" href="#0110---2026-12-18"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
 <h3 id="added">Added</h3>
+<ul>
+<li>Add more auth examples:</li>
+<li>Login form with existing (invalid) values for the credentials.</li>
+<li>A div that may obscure the login fields with all requiring scrolling.</li>
+<li>Login with a non std header and unrelated (but required) cookies.</li>
+<li>Login with no link to the login form. Access is only via a redirect to a one time URL.</li>
+<li>Login with fields under shadow DOM.</li>
+<li>Login where the session token is base64 encoded when passed to the browser.</li>
+<li>HTML page with input elements added with increasing delays.</li>
+<li>A mock MS online login.</li>
+<li>Login using HTTP basic authentication.</li>
+<li>A mock MS online login which uses a popup window.</li>
+<li>A login which requires a client certificate.</li>
+<li>A mock OAuth2 authorization server, supporting all four grant types (authorization code with PKCE, client credentials, password, and refresh token, with the refresh token rotated on every use), an RFC 7662 token introspection endpoint, plus a demo relying-party app. Optional test-only token request params (<code>expires_in</code>, <code>require_client_auth_method</code>, <code>simulate_error</code>, <code>refresh_error</code>, <code>revoke_refreshed</code>, <code>fail_after</code>, <code>omit_expires_in</code>) allow manually exercising token expiry, strict client authentication checking, refresh token failures, access tokens that are revoked after being refreshed, and failure responses that a real IdP can&rsquo;t be configured to produce on demand.</li>
+<li>The state of the test apps (e.g. the tokens issued) is reset when the ZAP session changes.</li>
+<li>A &ldquo;full&rdquo; app section with a simple form-based authenticated app containing injection vulnerabilities.</li>
+<li>Random pages (/rnd/simple) for testing spider scalability — configurable number of pages and links per page, generated on the fly.</li>
+<li>Allow other add-ons to plug their own test apps into the dev server (<code>ExtensionDev.getTestServer()</code>, <code>TestProxyServer.addDirectory</code> / <code>removeDirectory</code>).</li>
+<li>Allow test apps to stream responses, for example ones which trickle in or never finish, with a reusable <code>StreamPage</code>.</li>
+<li>Reusable pages and directory for token based test apps (<code>JsonTokenLoginPage</code>, <code>TokenVerificationPage</code>, <code>TokenProtectedPage</code>, <code>TokenAccessCountsPage</code>, <code>TokenAuthDirectory</code>), used by the OpenAPI simple auth app and the test apps of other add-ons. The <code>TokenAuthDirectory</code> has a config page (<code>TokenAuthConfigPage</code>) to reject all of the tokens after a number of authorised requests.</li>
+<li>Serve <code>.wsdl</code>, <code>.xml</code>, and <code>.graphql</code> static files with the appropriate content type.</li>
+</ul>
+
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Update minimum ZAP version to 2.17.0.</li>
+<li>The static files of the test apps are now in <code>&lt;ZAP home&gt;/addOnData/dev/server</code> instead of <code>&lt;ZAP home&gt;/dev-add-on</code>.</li>
+<li>The OpenAPI simple auth app (<code>/api/openapi/simple-auth</code>) is a <code>TokenAuthDirectory</code>, with the access counts and config pages, and its definition has 3 operations (<code>GET</code>, <code>POST</code> and <code>PUT</code>).</li>
+</ul>
+
+<h2 id="0100---2025-05-15"><a href="https://github.com/zaproxy/zap-extensions/releases/dev-v0.10.0">0.10.0</a> - 2025-05-15 <a class="header-link" href="#0100---2025-05-15"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+
+<h3 id="added-1">Added</h3>
 <ul>
 <li>Basic CSRF test app.</li>
 <li>Page with input elements that appear after a delay and off the displayed screen.</li>
@@ -148,19 +181,19 @@
 
 <h2 id="090---2025-01-31"><a href="https://github.com/zaproxy/zap-extensions/releases/dev-v0.9.0">0.9.0</a> - 2025-01-31 <a class="header-link" href="#090---2025-01-31"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
-<h3 id="added-1">Added</h3>
+<h3 id="added-2">Added</h3>
 <ul>
 <li>Link which is only shown if a localStorage item is set, for testing in browser spider authentication.</li>
 </ul>
 
-<h3 id="changed">Changed</h3>
+<h3 id="changed-1">Changed</h3>
 <ul>
 <li>Update minimum ZAP version to 2.16.0.</li>
 </ul>
 
 <h2 id="080---2024-11-13"><a href="https://github.com/zaproxy/zap-extensions/releases/dev-v0.8.0">0.8.0</a> - 2024-11-13 <a class="header-link" href="#080---2024-11-13"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
-<h3 id="changed-1">Changed</h3>
+<h3 id="changed-2">Changed</h3>
 <ul>
 <li>Sequence performance test to make it actually possible to test it using automation.</li>
 <li>CSS and JS responses are now set cache enabled.</li>
@@ -168,7 +201,7 @@
 
 <h2 id="070---2024-10-07"><a href="https://github.com/zaproxy/zap-extensions/releases/dev-v0.7.0">0.7.0</a> - 2024-10-07 <a class="header-link" href="#070---2024-10-07"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
-<h3 id="added-2">Added</h3>
+<h3 id="added-3">Added</h3>
 <ul>
 <li>Extra protected pages to simple-json-cookie to ensure spidering really works.</li>
 <li>Sequence performance test.</li>
@@ -181,32 +214,32 @@
 
 <h2 id="060---2024-07-22"><a href="https://github.com/zaproxy/zap-extensions/releases/dev-v0.6.0">0.6.0</a> - 2024-07-22 <a class="header-link" href="#060---2024-07-22"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
-<h3 id="added-3">Added</h3>
+<h3 id="added-4">Added</h3>
 <ul>
 <li>Page protected by auth in order to provide a simple test for authenticated spidering.</li>
 </ul>
 
-<h3 id="changed-2">Changed</h3>
+<h3 id="changed-3">Changed</h3>
 <ul>
 <li>Update minimum ZAP version to 2.15.0.</li>
 </ul>
 
 <h2 id="050---2024-01-10"><a href="https://github.com/zaproxy/zap-extensions/releases/dev-v0.5.0">0.5.0</a> - 2024-01-10 <a class="header-link" href="#050---2024-01-10"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
-<h3 id="added-4">Added</h3>
+<h3 id="added-5">Added</h3>
 <ul>
 <li>Auth page which uses header and a cookie set via JavaScript.</li>
 </ul>
 
 <h2 id="040---2023-12-19"><a href="https://github.com/zaproxy/zap-extensions/releases/dev-v0.4.0">0.4.0</a> - 2023-12-19 <a class="header-link" href="#040---2023-12-19"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
-<h3 id="changed-3">Changed</h3>
+<h3 id="changed-4">Changed</h3>
 <ul>
 <li>Update minimum ZAP version to 2.14.0.</li>
 <li>Maintenance changes.</li>
 </ul>
 
-<h3 id="added-5">Added</h3>
+<h3 id="added-6">Added</h3>
 <ul>
 <li>Add ZAP API endpoint to get the OpenAPI definition of the ZAP API.</li>
 <li>Pages which store a variety of data in localStorage and sessionStorage.</li>
@@ -214,7 +247,7 @@
 
 <h2 id="030---2023-09-07"><a href="https://github.com/zaproxy/zap-extensions/releases/dev-v0.3.0">0.3.0</a> - 2023-09-07 <a class="header-link" href="#030---2023-09-07"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
-<h3 id="added-6">Added</h3>
+<h3 id="added-7">Added</h3>
 <ul>
 <li>Auth page where the return key does not submit the form</li>
 <li>Auth page which uses one request and one cookie</li>
@@ -222,7 +255,7 @@
 <li>OpenAPI auth and unauth pages</li>
 </ul>
 
-<h3 id="changed-4">Changed</h3>
+<h3 id="changed-5">Changed</h3>
 <ul>
 <li>Update minimum ZAP version to 2.13.0.</li>
 <li>Added TestAuthDirectory abstract class to reduce duplicated code.</li>
@@ -230,14 +263,14 @@
 
 <h2 id="020---2023-05-09"><a href="https://github.com/zaproxy/zap-extensions/releases/dev-v0.2.0">0.2.0</a> - 2023-05-09 <a class="header-link" href="#020---2023-05-09"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
-<h3 id="added-7">Added</h3>
+<h3 id="added-8">Added</h3>
 <ul>
 <li>Auth pages where the password field is not accessible until the username is filled in.</li>
 </ul>
 
 <h2 id="010---2023-04-28"><a href="https://github.com/zaproxy/zap-extensions/releases/dev-v0.1.0">0.1.0</a> - 2023-04-28 <a class="header-link" href="#010---2023-04-28"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
-<h3 id="changed-5">Changed</h3>
+<h3 id="changed-6">Changed</h3>
 <ul>
 <li>Auth pages to provide a variety of verification responses.</li>
 </ul>

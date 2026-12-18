@@ -2155,6 +2155,11 @@ authentication method set up correctly and with valid credentials.</p>
           <td style="text-align: left">Verification URL identified</td>
       </tr>
       <tr>
+          <td style="text-align: left">auth.summary.verif</td>
+          <td style="text-align: left">true</td>
+          <td style="text-align: left">Verification method identified (requests or responses verified, so there is no verification URL)</td>
+      </tr>
+      <tr>
           <td style="text-align: left">auth.summary.connection_successes</td>
           <td style="text-align: left">Value Based</td>
           <td style="text-align: left">Responses received</td>
@@ -2164,11 +2169,34 @@ authentication method set up correctly and with valid credentials.</p>
           <td style="text-align: left">Value Based</td>
           <td style="text-align: left">Communication or network failures</td>
       </tr>
+      <tr>
+          <td style="text-align: left">auth.summary.requests_loggedin</td>
+          <td style="text-align: left">Value Based</td>
+          <td style="text-align: left">Requests authenticated</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">auth.summary.requests_loggedout</td>
+          <td style="text-align: left">Value Based</td>
+          <td style="text-align: left">Requests not authenticated</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">auth.summary.requests_unknown</td>
+          <td style="text-align: left">Value Based</td>
+          <td style="text-align: left">Requests with an unknown authentication state</td>
+      </tr>
   </tbody>
 </table>
 <p>The connection success and failure items use a numeric <code>value</code> instead of
 <code>passed</code>. These counts reflect the overall results of network requests made while diagnostics are enabled,
-including responses received and any network or communication failures.</p>
+including responses received and any network or communication failures. They are included whether or not a context
+has authentication configured, as long as ZAP&rsquo;s in-memory statistics are available.</p>
+<p>The requests items are only included when the <code>diagnostics</code> job records with the
+<code>session_status</code> type (see <a href="/docs/desktop/addons/authentication-helper/automation/">Automation Framework</a>), and also use a numeric
+<code>value</code>: the number of requests (or polls, with poll verification) whose responses matched the logged in
+indicator, the logged out indicator, or neither. The <code>auth.summary.auth</code> item is then given by these
+requests, instead of by the logins: it passes if there are authenticated requests and none were not authenticated.
+If the verification only has a logged out indicator the requests in an unknown state are considered authenticated,
+as ZAP does.</p>
 
 <h4 id="failure-details">Failure Details <a class="header-link" href="#failure-details"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h4>
 <p>The following failure detail items are used:</p>
@@ -2209,8 +2237,20 @@ including responses received and any network or communication failures.</p>
           <td style="text-align: left">Failed to identify verification URL.</td>
       </tr>
       <tr>
+          <td style="text-align: left">auth.failure.verif_failed</td>
+          <td style="text-align: left">Authentication verification failed.</td>
+      </tr>
+      <tr>
           <td style="text-align: left">auth.failure.af_plan_errors</td>
           <td style="text-align: left">There were Automation Framework plan errors.</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">auth.failure.requests_logged_out</td>
+          <td style="text-align: left">One or more requests were not authenticated (<code>session_status</code> only).</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">auth.failure.no_authenticated_requests</td>
+          <td style="text-align: left">No requests were authenticated (<code>session_status</code> only).</td>
       </tr>
   </tbody>
 </table>
@@ -2294,10 +2334,13 @@ or the Automation Framework <a href="/docs/desktop/addons/authentication-helper/
 	]
 </code></pre>
 <h4 id="http-messages-for-diagnostics">HTTP Messages for Diagnostics <a class="header-link" href="#http-messages-for-diagnostics"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h4>
-<p>When this section is enabled the step can, optionally, include HTTP messages that were sent during the step. Each message contains the request/response headers and bodies.</p>
+<p>When this section is enabled the step can, optionally, include HTTP messages that were sent during the step. Each message contains the request/response headers and bodies, the name of the first context the message&rsquo;s URL matches, and whether the message matches that context&rsquo;s logged in and logged out indicators, tested as the context&rsquo;s verification strategy does (the request, the response, or both). The context and match fields are <code>null</code> when they could not be evaluated (no matching context, the indicator is not set, the verification is by polling or auto-detect, or the response is needed but missing).</p>
 <pre tabindex="0"><code>	&#34;messages&#34;: [
 		{
 			&#34;created&#34;: &#34;0000-00-00T00:00:00.000000Z&#34;,
+			&#34;context&#34;: &#34;Context 1&#34;,
+			&#34;loggedInMatch&#34;: true,
+			&#34;loggedOutMatch&#34;: false,
 			&#34;requestHeader&#34;: &#34;GET http://example.com/login HTTP/1.1&#34;,
 			&#34;requestBody&#34;: &#34;&#34;,
 			&#34;responseHeader&#34;: &#34;HTTP/1.1 200 OK&#34;,
