@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="The world’s most widely used web app scanner. Free and open source. ZAP is a community project actively maintained by a dedicated international team, and a GitHub Top 1000 project.">
+  
+    
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="What&#39;s New in OWASP PTK 10.0.0 for ZAP">
+  <meta name="twitter:description" content="ZAP’s OWASP PTK add-on 0.12.0 bundles PTK 10.0.0. PTK runs DAST offscreen in Chromium, captures JavaScript for SAST and reports runtime evidence in ZAP alerts. See how those changes affect the alerts you review in ZAP.">
+
+    <meta property="og:url" content="/blog/2026-12-22-owasp-ptk-10-in-zap/">
+  <meta property="og:site_name" content="ZAP">
+  <meta property="og:title" content="What&#39;s New in OWASP PTK 10.0.0 for ZAP">
+  <meta property="og:description" content="ZAP’s OWASP PTK add-on 0.12.0 bundles PTK 10.0.0. PTK runs DAST offscreen in Chromium, captures JavaScript for SAST and reports runtime evidence in ZAP alerts. See how those changes affect the alerts you review in ZAP.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-12-22T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-22T00:00:00+00:00">
+    <meta property="article:tag" content="Blog">
+    <meta property="article:tag" content="Owasp-Ptk">
+    <meta property="article:tag" content="Automation">
+    <meta property="article:tag" content="Active-Scan">
+    <meta property="article:tag" content="Dast">
+    <meta property="article:tag" content="Sast">
+
+  
+  
+  <meta data-pagefind-meta="title[content]" content="What&#39;s New in OWASP PTK 10.0.0 for ZAP">
+  <title>ZAP &ndash; What&#39;s New in OWASP PTK 10.0.0 for ZAP</title>
+
+  <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon" />
+  <link href="https://fonts.googleapis.com/css?family=Quicksand:500,700" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Istok+Web|Open+Sans:400,700|Rubik&display=swap" rel="stylesheet">
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDLGW1172L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JDLGW1172L');
+  </script>
+  
+  
+  
+    <link href="/main.5c3dd8.css" rel="stylesheet">
+  
+</head>
+<body>
+<div id="page-container">
+ <div id="content-wrap">
+  <header class="site-header">
+    <div class="wrapper flex jc-sb ai-c">
+    <div class="flex">
+        <nav class="site-nav" role="navigation">
+        <a href="/" aria-label="return to landing page" class="logo">
+            <img src = "/img/zap-by-checkmarx.svg" height="65px" alt="ZAP By Checkmarx"/>
+        </a>
+        </nav>
+    </div>
+    <div class="nav-content flex">
+      <nav class="site-nav" role="navigation">
+        <div class="hamburger-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+        </div>
+        <input class="hamburger-click" aria-label="toggle site menu" aria-controls="primary-menu" type="checkbox" />
+        <ul id="primary-menu" class="flex">
+          
+          
+            
+              <li class="">
+                  <a href="/blog/" title="Blog page">
+                  Blog
+                </a>
+              </li>
+            
+          
+            
+              <li class="">
+                  <a href="/videos/" title="Videos page">
+                  Videos
+                </a>
+              </li>
+            
+          
+            
+              <li class="">
+                  <a href="/docs/" title="Documentation page">
+                  Documentation
+                </a>
+              </li>
+            
+          
+            
+              <li class="">
+                  <a href="/community/" title="Community page">
+                  Community
+                </a>
+              </li>
+            
+          
+          <li id="search-menu">
+            <a class="toggler" href="#">
+              <img height="20" width="20" src="/img/search.svg" alt="Search icon"/>
+            </a>
+  
+            <form data-no-csrf action="/search">
+              <input type="text" name="q" placeholder="Search ..." style="width: 100%" />
+            </form>
+          </li>
+        </ul>
+      </nav>
+      <div class="download-button">
+        <a id="cta-download" href="/download/" class="button button--orange">Download</a>
+      </div>
+      <div class="social-links header-social">
+        <ul class="flex ai-c no-list-style m-10 px-20">
+          <li>
+            <a href="https://github.com/zaproxy" aria-label="Go to ZAP's GitHub repo"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.36 18.88"><path d="M9.68 0a9.68 9.68 0 0 0-3.06 18.86c.48.09.64-.21.64-.46v-1.8C4.57 17.18 4 15.45 4 15.45A2.57 2.57 0 0 0 2.93 14c-.88-.6.07-.59.07-.59a2 2 0 0 1 1.48 1 2.06 2.06 0 0 0 2.82.8A2 2 0 0 1 7.91 14c-2.15-.29-4.41-1.12-4.41-4.83a3.72 3.72 0 0 1 1-2.59A3.53 3.53 0 0 1 4.59 4s.82-.26 2.67 1a9 9 0 0 1 4.84 0c1.9-1.25 2.66-1 2.66-1a3.49 3.49 0 0 1 .1 2.57 3.71 3.71 0 0 1 1 2.59c0 3.72-2.26 4.54-4.42 4.78a2.3 2.3 0 0 1 .67 1.79v2.67c0 .25.15.56.64.46A9.68 9.68 0 0 0 9.68 0z" fill="#00549e"/></svg></a>
+          </li>
+          <li>
+              <a href="https://twitter.com/zaproxy" aria-label="Follow ZAP on Twitter"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.36 15.73"><path d="M19.36 1.86a8 8 0 0 1-2.28.63 3.94 3.94 0 0 0 1.74-2.2 7.53 7.53 0 0 1-2.52 1 4 4 0 0 0-6.77 3.59A11.29 11.29 0 0 1 1.35.73 4 4 0 0 0 2.58 6a3.91 3.91 0 0 1-1.8-.5A4 4 0 0 0 4 9.48a4 4 0 0 1-1.79.06 4 4 0 0 0 3.67 2.76A8 8 0 0 1 0 14a11.32 11.32 0 0 0 6.09 1.78A11.24 11.24 0 0 0 17.38 3.92a8.08 8.08 0 0 0 1.98-2.06z" fill="#00549e"/></svg></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+  <div data-pagefind-body>
+  
+
+<section class="bolt-header">
+  <div class="wrapper py-20">
+    <h1 class="text--white">What&#39;s New in OWASP PTK 10.0.0 for ZAP</h1>
+  </div>
+</section>
+
+<div class="wrapper py-70" data-kind="page">
+    <div class="flex latest-versions">
+      <article class="col-2-3 pr-30 content single-post">
+          <div class="breadcrumbs">
+              <a href="/blog/">The ZAP Blog</a>
+          </div>
+
+          <main class="post-content">
+            <section class="p-10 bg--blue-lightest mb-10 mt-10 smaller-text text--blue-dark">
+              Posted <span class="post-date">Tuesday December 22, 2026</span>
+              <span class="word-count fl-r"> 1254 Words </span>
+            </section>
+            
+            
+            
+            <p>Version <a href="https://www.zaproxy.org/docs/addons/ptk/changelog/">0.12.0 of the OWASP PTK add-on</a>
+bundles <a href="https://github.com/DenisPodgurskii/pentestkit/releases/tag/v10.0.0">OWASP PTK 10.0.0</a>
+for Chromium-based browsers and Firefox.</p>
+<p>With PTK 10.0.0, you should see fewer false positives when PTK analyses JavaScript
+and monitors how your application behaves in the browser. Long-running scans are
+also more stable in Chrome and Edge. We&rsquo;ve fixed several issues that could affect
+scans of applications that require you to sign in.</p>
+<p>We&rsquo;ve also improved how ZAP and PTK work together during automated scans. ZAP now
+waits for PTK to be ready before scanning starts and gives it time to send back
+the last findings before closing the browser.</p>
+<p><img src="images/ptk-installed.png" alt="OWASP PTK 0.12.0 selected in ZAP&rsquo;s installed add-ons"></p>
+
+<h2 id="what-happens-when-you-leave-a-page">What happens when you leave a page? <a class="header-link" href="#what-happens-when-you-leave-a-page"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>Imagine testing an online shop. You sign in, open your order
+history and select an order. The application loads some JavaScript, requests the order details
+and updates the page. You move on to your profile.</p>
+<p>The whole thing takes a few seconds. PTK may still be working on that order when you get there.</p>
+
+<h2 id="dast-moves-offscreen-in-chromium">DAST moves offscreen in Chromium <a class="header-link" href="#dast-moves-offscreen-in-chromium"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>One request for order details can give PTK&rsquo;s dynamic application security testing (DAST)
+engine quite a bit of work. Several rules may apply to the request, and each rule can have
+multiple tests to run. PTK has to keep track of the queue, process the responses and report
+any findings while you carry on browsing.</p>
+<p>That presents an interesting problem for a Chromium extension. Its background service worker
+has a <a href="https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/lifecycle">lifecycle of its own</a>.
+Chrome can shut it down when it&rsquo;s idle and start it again when there&rsquo;s another event to handle.
+Keeping a long-running scan&rsquo;s state in that worker makes the scan dependent on the worker&rsquo;s lifetime.</p>
+<p>In PTK 10.0.0, a dedicated worker runs the long-running DAST work inside an
+<a href="https://developer.chrome.com/docs/extensions/reference/api/offscreen">offscreen document</a>.
+That&rsquo;s a hidden page owned by the extension. The background service worker still handles
+operations that need privileged browser APIs, but the DAST queue can live independently of it.</p>
+<p>There&rsquo;s no extra tab to keep open and no new setting to add to your ZAP automation plan.
+This change is specific to Chromium-based browsers, including Chrome and Edge.
+We&rsquo;ve also updated the DAST payloads bundled with the add-on.</p>
+
+<h2 id="sast-analyses-the-javascript-the-browser-received">SAST analyses the JavaScript the browser received <a class="header-link" href="#sast-analyses-the-javascript-the-browser-received"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>Back to the order history page. Suppose the application loads <code>orders.js</code> only when you
+open that page for the first time.</p>
+<p>If all we have is the URL, we can request the script again. But by then you might have
+signed out, the URL might have expired, or the server might simply return something different.
+We&rsquo;d also be making an extra request to the application for a resource the browser already had.</p>
+<p>PTK&rsquo;s static analysis engine (SAST) now collects JavaScript responses directly from the
+browser and associates each response with the document that loaded it. That gives the
+engine the script from the visit we&rsquo;re testing, without fetching it a second time.</p>
+<p>The implementation differs between browsers. On Chromium, PTK reads response bodies
+through the Chrome DevTools Protocol. On Firefox, it captures the response as it passes
+through the browser&rsquo;s web request API. We&rsquo;ve also updated the SAST rule catalogue.</p>
+<p>There&rsquo;s a consequence for ZAP here. If we start collecting responses after the application
+has loaded, we may already have missed some of its JavaScript. That&rsquo;s why the add-on now
+waits for browser capture to be ready before starting a scan in a browser it manages.</p>
+
+<h3 id="recognising-a-ptk-alert-in-zap">Recognising a PTK alert in ZAP <a class="header-link" href="#recognising-a-ptk-alert-in-zap"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h3>
+<p>Here&rsquo;s an example from a Firing Range run. The top half of the screenshot shows
+the Automation Framework jobs. The bottom half shows the alerts in the same ZAP session.</p>
+<p><img src="images/ptk-sast-firing-range.png" alt="ZAP Automation and Alerts tabs showing a PTK SAST finding from Firing Range"></p>
+<p>Look at the selected alert on the right. The <strong>Input Vector</strong> reads <code>PTK SAST document.cookie</code>,
+and the description ends with <strong>Generated by OWASP PTK SAST Module</strong>. Those two fields
+tell us which engine reported this finding. The green ticks above tell us which ZAP jobs
+finished successfully.</p>
+<p>Under <strong>Other Info</strong>, PTK identifies <code>document.cookie</code> as the source and <code>div.innerHTML</code>
+as the sink. That&rsquo;s a path identified by static analysis. Did the browser actually take
+that path during this visit?</p>
+
+<h2 id="iast-brings-more-runtime-evidence-into-zap">IAST brings more runtime evidence into ZAP <a class="header-link" href="#iast-brings-more-runtime-evidence-into-zap"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>PTK&rsquo;s interactive application security testing (IAST) engine observes the application
+while it runs. We&rsquo;ve updated the IAST rules and added support in ZAP for versions 2 and 3
+of PTK&rsquo;s structured IAST findings.</p>
+<p>To see how ZAP presents a source and a sink, here&rsquo;s a different PTK alert from Firing Range.
+In the <strong>Edit Alert</strong> dialogue, look at <strong>Other Info</strong>.</p>
+<p><img src="images/ptk-dom-alert.png" alt="PTK DOM-based XSS alert with document.getElementById as the source and document.write as the sink"></p>
+<p>The summary names <code>document.getElementById</code> and <code>document.write</code>. The <strong>Evidence</strong> field
+is empty, but the source and sink are visible together in <strong>Other Info</strong>.</p>
+<p>What happened between those two operations? A v3 IAST finding can include an ordered,
+redacted list of observations when PTK has recorded them. The screenshot shows only
+the summary and the two endpoints. On their own, they don&rsquo;t establish how a value
+travelled from one to the other.</p>
+
+<h2 id="what-changes-in-zap">What changes in ZAP? <a class="header-link" href="#what-changes-in-zap"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+
+<h3 id="authentication-scope-and-manual-browsing">Authentication, scope and manual browsing <a class="header-link" href="#authentication-scope-and-manual-browsing"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h3>
+<p>There are a few changes worth knowing about if you use ZAP with authenticated applications.</p>
+<ul>
+<li><strong>Authentication.</strong> Since add-on 0.11.0, when the Client Spider runs as a user, PTK waits
+for authentication to finish before it starts. This gives the application time to establish the user&rsquo;s session.</li>
+<li><strong>Scope.</strong> If you start an active scan with a context alone or with several starting nodes,
+the PTK rule can now use an in-scope starting URL when ZAP&rsquo;s host process can identify one safely.</li>
+<li><strong>Manual browsing.</strong> The add-on can supply PTK settings to a browser it doesn&rsquo;t manage
+without starting an unattended scan. It also leaves that browser open when cleaning up its own sessions.</li>
+</ul>
+
+<h3 id="getting-the-last-findings-back-to-zap">Getting the last findings back to ZAP <a class="header-link" href="#getting-the-last-findings-back-to-zap"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h3>
+<p>Suppose the Client Spider finishes exploring while PTK is still analysing <code>orders.js</code>.
+Closing the browser at that point could cost us the findings from the last page we visited.</p>
+<p>ZAP now checks whether PTK is still making progress before closing the browser.
+If progress stalls, ZAP can ask PTK to stop and give it time to send the remaining findings.
+ZAP ties its acknowledgements to the browser session that sent each batch. PTK can tell
+whether ZAP raised a new alert or accepted a finding as a duplicate.</p>
+<p>There are limits to how long ZAP will wait. If you see <code>forced_closed</code> in the
+<a href="https://github.com/DenisPodgurskii/ZAP_PTK/blob/main/docs/ptk-zap-automation.md">automation logs</a>,
+check the run even if some PTK alerts are already in your report.</p>
+<p>PTK 10.0.0 also reports completion more clearly when you stop a scan or review a native
+PTK export. An engine can finish with a <strong>Partial</strong> status if required evidence was
+unavailable or work was cancelled. For example, if PTK couldn&rsquo;t collect <code>orders.js</code>,
+zero SAST alerts tell us very little about that script.</p>
+
+<h2 id="upgrading-from-an-earlier-version">Upgrading from an earlier version <a class="header-link" href="#upgrading-from-an-earlier-version"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>The add-on requires Common Library 1.45.0 or later.</p>
+<p>The bundled PTK release also improves request handling across browsers and updates
+Swagger UI, Mermaid and several security-sensitive dependencies.</p>
+<p>If you followed <a href="/blog/2026-06-29-even-more-owasp-ptk-integration-with-zap/">our June automation example</a>,
+check where IAST runs. In that example the Client Spider ran IAST. Since add-on 0.11.0,
+<strong>IAST runs during the PTK active scan rule by default</strong>, alongside DAST.
+SAST still defaults to the Client Spider.</p>
+<p>A plan that ends after <code>spiderClient</code> will therefore skip IAST with the default settings.
+You can review each engine&rsquo;s <strong>Run Location</strong> on the <strong>Engines</strong> tab in
+<a href="/docs/desktop/addons/owasp-ptk/ptk-options/">OWASP PTK Options</a>.</p>
+<p>We&rsquo;d particularly like to hear from people using PTK with authenticated single-page
+applications. If you see different results between browsers, please
+<a href="https://github.com/DenisPodgurskii/ZAP_PTK/issues">open an issue</a> and tell us which
+browser you used, which phase ran the engine and whether it reported a partial scan.</p>
+
+          </main>
+          <div class="next-content bg--blue-lightest p-10">
+              
+                Previous <a class="previous" href="/blog/2026-12-07-zap-updates-november-2026/"> ZAP Updates - November 2026</a>
+              
+              
+          </div>
+      </article>
+      <aside class="col-1-3">
+        <section class="post-meta">
+          
+          
+          <div class="post-authors">
+            
+            
+              <section class="post-author-single flex p-10">
+                <div class="col-1-5">
+                  
+                  <img class="author-picture" src="/img/authors/denis-podgurskii_400x400.jpeg" />
+                  
+                </div>
+                <div class="author-name col-4-5">
+                  
+                    <a href="/authors/denispodgurskii/">Denis Podgurskii</a>
+                  
+                  
+<a class="author-twitter" href="https://twitter.com/pentestkit"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+ @pentestkit</a>
+
+
+                </div>
+              </section>
+          
+
+          <h4>Table of Contents</h4>
+          <nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-happens-when-you-leave-a-page">What happens when you leave a page?</a></li>
+    <li><a href="#dast-moves-offscreen-in-chromium">DAST moves offscreen in Chromium</a></li>
+    <li><a href="#sast-analyses-the-javascript-the-browser-received">SAST analyses the JavaScript the browser received</a>
+      <ul>
+        <li><a href="#recognising-a-ptk-alert-in-zap">Recognising a PTK alert in ZAP</a></li>
+      </ul>
+    </li>
+    <li><a href="#iast-brings-more-runtime-evidence-into-zap">IAST brings more runtime evidence into ZAP</a></li>
+    <li><a href="#what-changes-in-zap">What changes in ZAP?</a>
+      <ul>
+        <li><a href="#authentication-scope-and-manual-browsing">Authentication, scope and manual browsing</a></li>
+        <li><a href="#getting-the-last-findings-back-to-zap">Getting the last findings back to ZAP</a></li>
+      </ul>
+    </li>
+    <li><a href="#upgrading-from-an-earlier-version">Upgrading from an earlier version</a></li>
+  </ul>
+</nav>
+
+          
+          <h4>Tags</h4>
+          <ul id="tags">
+           
+           <li> <a href="/tags/blog/">blog</a> </li>
+           
+           <li> <a href="/tags/owasp-ptk/">owasp-ptk</a> </li>
+           
+           <li> <a href="/tags/automation/">automation</a> </li>
+           
+           <li> <a href="/tags/active-scan/">active-scan</a> </li>
+           
+           <li> <a href="/tags/dast/">dast</a> </li>
+           
+           <li> <a href="/tags/sast/">sast</a> </li>
+           
+           <li> <a href="/tags/iast/">iast</a> </li>
+           
+           <li> <a href="/tags/alerts/">alerts</a> </li>
+           
+          </ul>
+          
+          </div>
+                    
+        </section>
+      </aside>
+    </div>
+</div>
+
+  </div>
+ </div>
+  <footer class="site-footer py-20 mt-20">
+  <div class="wrapper flex jc-sb">
+    <div class="flex ai-c">
+    <div class="footer-logo"><svg xmlns="http://www.w3.org/2000/svg" width="55px" viewBox="0 0 77.58 77.61"><path d="M49.48 21.64a3.46 3.46 0 0 1 .44 3 3.38 3.38 0 0 1-2.16 2.14l-1.17.38 10.74 13.56a3.39 3.39 0 0 1-1.83 5.41l-2 .5L68 65A37.78 37.78 0 0 0 39.85 2c-1.34 0-2.66.07-4 .2zM23.33 48.26a3.4 3.4 0 0 1 .45-6.09L25 41.7l-13.81-10a3.4 3.4 0 0 1 .62-5.86l.2-.09-5.47-3.84a37.79 37.79 0 0 0 55.32 48.6z" fill="#fff"/><path d="M67.84 69.48L49 45.59a.55.55 0 0 1 .28-.87l5.55-1.36a.58.58 0 0 0 .23-.13.48.48 0 0 0 .09-.11.62.62 0 0 0 .08-.24.58.58 0 0 0 0-.26.54.54 0 0 0-.07-.13L42.29 26.37a.75.75 0 0 1-.07-.12.55.55 0 0 1 .31-.74l4.35-1.4a.54.54 0 0 0 .26-.83L30.92.22a.5.5 0 0 0-.61-.22L.32 13a.55.55 0 0 0-.1.94l16.72 11.88a.52.52 0 0 1 .22.49.45.45 0 0 1-.09.26.48.48 0 0 1-.09.11l-.13.08-3.93 1.72a.55.55 0 0 0-.29.31v.13a.59.59 0 0 0 .22.5l8.62 6.22 8.61 6.21a.55.55 0 0 1 0 .87.57.57 0 0 1-.13.08l-5.11 2a.55.55 0 0 0-.28.75.56.56 0 0 0 .21.22l42.43 24.5a.53.53 0 0 0 .64-.79z" fill="#fff"/></svg></div>
+    <div class="footer-left">
+      <nav class="footer-nav">
+        <ul class="flex">
+        
+        
+          
+            <li class="ml-10"><a href="/blog/" title="Blog page">Blog</a></li>
+          
+        
+          
+            <li class="ml-10"><a href="/videos/" title="Videos page">Videos</a></li>
+          
+        
+          
+            <li class="ml-10"><a href="/community/" title="Community page">Community</a></li>
+          
+        
+          
+            <li class="ml-10"><a href="/docs/statistics/" title="Statistics page">Statistics</a></li>
+          
+        
+        </ul>
+      </nav>
+      
+
+
+
+  <div class="ml-10">
+    <a href="https://github.com/zaproxy/zaproxy-website/blob/main/site/content/blog/2026-12-22-owasp-ptk-10-in-zap/index.md">Edit on GitHub</a>
+  </div>
+
+    </div>
+  </div>
+
+    <div class="flex ai-c">
+      <span class="OutroFooter">
+      © Copyright 2026 the ZAP Dev Team</br>
+      ZAP by <a href="https://checkmarx.com" aria-label="Checkmarx">Checkmarx</a>
+      </span>
+      <ul class="flex footer-social">
+        <li>
+          <a href="https://github.com/zaproxy/" aria-label="Go to ZAP's GitHub repo"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.36 18.88"><path d="M9.68 0a9.68 9.68 0 0 0-3.06 18.86c.48.09.64-.21.64-.46v-1.8C4.57 17.18 4 15.45 4 15.45A2.57 2.57 0 0 0 2.93 14c-.88-.6.07-.59.07-.59a2 2 0 0 1 1.48 1 2.06 2.06 0 0 0 2.82.8A2 2 0 0 1 7.91 14c-2.15-.29-4.41-1.12-4.41-4.83a3.72 3.72 0 0 1 1-2.59A3.53 3.53 0 0 1 4.59 4s.82-.26 2.67 1a9 9 0 0 1 4.84 0c1.9-1.25 2.66-1 2.66-1a3.49 3.49 0 0 1 .1 2.57 3.71 3.71 0 0 1 1 2.59c0 3.72-2.26 4.54-4.42 4.78a2.3 2.3 0 0 1 .67 1.79v2.67c0 .25.15.56.64.46A9.68 9.68 0 0 0 9.68 0z" fill="#00549e"/></svg></a>
+        </li>
+        <li>
+            <a href="https://twitter.com/zaproxy" aria-label="Follow ZAP on Twitter"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.36 15.73"><path d="M19.36 1.86a8 8 0 0 1-2.28.63 3.94 3.94 0 0 0 1.74-2.2 7.53 7.53 0 0 1-2.52 1 4 4 0 0 0-6.77 3.59A11.29 11.29 0 0 1 1.35.73 4 4 0 0 0 2.58 6a3.91 3.91 0 0 1-1.8-.5A4 4 0 0 0 4 9.48a4 4 0 0 1-1.79.06 4 4 0 0 0 3.67 2.76A8 8 0 0 1 0 14a11.32 11.32 0 0 0 6.09 1.78A11.24 11.24 0 0 0 17.38 3.92a8.08 8.08 0 0 0 1.98-2.06z" fill="#00549e"/></svg></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+  
+  
+    <script src="/main.bef9e4.js"></script>
+  
+</div>
+</body>
+</html>
