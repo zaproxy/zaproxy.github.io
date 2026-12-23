@@ -136,6 +136,28 @@
 <p>All notable changes to this add-on will be documented in this file.</p>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>.</p>
 
+<h2 id="0130---2026-12-23">0.13.0 - 2026-12-23 <a class="header-link" href="#0130---2026-12-23"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+
+<h3 id="changed">Changed</h3>
+<ul>
+<li>The PTK active scan rule (230000) has the superset of the scan policy tags of the PTK DAST and IAST rules,
+as it needs to be in a policy for any of them to be run.</li>
+<li>The PTK SAST alerts have the passive source, so that they are treated like other passive alerts
+(e.g. by the Automation Framework passiveScan-wait alert tests).</li>
+</ul>
+
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>PTK alerts without a captured message are raised on the matching message in the Sites tree,
+previously a copy of that message was stored for each alert, with the active scan history type.</li>
+<li>PTK alerts with an input vector longer than 256 characters, or a parameter or attack longer than 32768 characters,
+were not stored (the database rejected them), which could also leave the browser waiting several minutes to close.</li>
+<li>Browsers launched by ZAP without the PTK browser extension (e.g. if it is disabled in the Selenium options)
+are ignored by PTK, previously their close was delayed while waiting for PTK and a misleading warning logged.</li>
+<li>PTK alerts with a captured message whose URL has an encoded hash (%23) in its path or query
+are raised on the correct URL, previously the URL was truncated at the encoded hash as if it were a fragment.</li>
+</ul>
+
 <h2 id="0120---2026-12-16">0.12.0 - 2026-12-16 <a class="header-link" href="#0120---2026-12-16"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
 <h3 id="added">Added</h3>
@@ -149,7 +171,7 @@ tags (e.g. POLICY_QA_STD), so that tag-based scan policies can select them.</li>
 TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the scan policy tags.</li>
 </ul>
 
-<h3 id="changed">Changed</h3>
+<h3 id="changed-1">Changed</h3>
 <ul>
 <li>Bundle Full PTK 10.0.0 for Chromium and Firefox, including its updated DAST payloads and IAST/SAST catalogues.</li>
 <li>Keep an in-scope active-scan seed for context-only and multiple-start-node targets when the original host process identifies one safely.</li>
@@ -157,7 +179,7 @@ TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the 
 <li>The PTK active scan rule no longer has the scan policy tags, the PTK rules have their own.</li>
 </ul>
 
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed-1">Fixed</h3>
 <ul>
 <li>Do not close ZAP browsers that are not owned by PTK when the global Selenium hook runs.</li>
 <li>Serve manual PTK configuration to unowned browsers without starting unattended scans.</li>
@@ -170,7 +192,7 @@ TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the 
 <li>Wait for authentication to finish before PTK starts, when the Client Spider is run as a user.</li>
 </ul>
 
-<h3 id="changed-1">Changed</h3>
+<h3 id="changed-2">Changed</h3>
 <ul>
 <li>IAST scan to run in the active scan rule by default.</li>
 </ul>
@@ -190,7 +212,7 @@ TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the 
 
 <h2 id="090---2026-09-01">0.9.0 - 2026-09-01 <a class="header-link" href="#090---2026-09-01"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
-<h3 id="changed-2">Changed</h3>
+<h3 id="changed-3">Changed</h3>
 <ul>
 <li>Update the bundled OWASP Penetration Testing Kit browser extensions to the signed 9.9.9 store artifacts.</li>
 <li>Synchronize the ZAP DAST catalog and alert mappings with the DAST rulepack bundled in PTK 9.9.9.</li>
@@ -198,21 +220,21 @@ TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the 
 
 <h2 id="080---2026-07-29">0.8.0 - 2026-07-29 <a class="header-link" href="#080---2026-07-29"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
-<h3 id="fixed-1">Fixed</h3>
+<h3 id="fixed-2">Fixed</h3>
 <ul>
 <li>Bug which breaks sites using Akamai Bot Manager</li>
 <li>Ensure Top 10 alert tags have expected URLs.</li>
 <li>Avoid false Selenium configuration warnings on a clean ZAP profile for Chromium headless browsers and the Firefox headless XPI.</li>
 </ul>
 
-<h3 id="changed-3">Changed</h3>
+<h3 id="changed-4">Changed</h3>
 <ul>
 <li>Depends on the Common Library add-on.</li>
 </ul>
 
 <h2 id="070---2026-06-29">0.7.0 - 2026-06-29 <a class="header-link" href="#070---2026-06-29"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
-<h3 id="changed-4">Changed</h3>
+<h3 id="changed-5">Changed</h3>
 <ul>
 <li>Use client spider option to not crawl new content.</li>
 <li>Enable the active scan rule by default.</li>
@@ -222,7 +244,7 @@ TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the 
 
 <h2 id="060---2026-06-13">0.6.0 - 2026-06-13 <a class="header-link" href="#060---2026-06-13"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 
-<h3 id="changed-5">Changed</h3>
+<h3 id="changed-6">Changed</h3>
 <ul>
 <li>Update Client Side Integration add-on usage to latest version.</li>
 </ul>
@@ -234,7 +256,7 @@ TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the 
 <li>Active scan rule &ldquo;PTK Scan Rules&rdquo; that runs all of the PTK scan rules enabled.</li>
 </ul>
 
-<h3 id="changed-6">Changed</h3>
+<h3 id="changed-7">Changed</h3>
 <ul>
 <li>Updated OWASP Penetration Testing Kit browser extension to 9.9.7</li>
 </ul>
@@ -247,7 +269,7 @@ TOOL_PTK_ZAP_DUP, so that they can be filtered out. These rules do not have the 
 <li>Help to explain how to set the options from the command line.</li>
 </ul>
 
-<h3 id="changed-7">Changed</h3>
+<h3 id="changed-8">Changed</h3>
 <ul>
 <li>Options to save the rule settings by ID.</li>
 </ul>
