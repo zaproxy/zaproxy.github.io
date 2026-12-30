@@ -141,14 +141,15 @@ The framework is plugable and many of the existing add-ons have been enhanced to
 <li><a href="/docs/desktop/addons/automation-framework/environment/">environment</a> - which defines all of the applications the plan can act on</li>
 <li><a href="/docs/getting-further/authentication/authentication-methods/">authentication</a> - all of the authentication mechanisms supported by ZAP, including:
 <ul>
+<li><a href="/docs/desktop/addons/authentication-helper/ai-auth/#automation-framework">AI assisted</a> authentication, which uses an LLM configured via the <a href="/docs/desktop/addons/llm-support/">LLM Support</a> add-on</li>
 <li><a href="/docs/desktop/addons/authentication-helper/browser-auth/#automation-framework">browser</a> authentication</li>
 <li><a href="/docs/desktop/addons/authentication-helper/client-script/#automation-framework">client</a> script authentication</li>
-<li><a href="/docs/desktop/addons/authentication-helper/oauth2-auth/">oauth2</a> authentication</li>
+<li><a href="/docs/desktop/addons/authentication-helper/oauth2-auth/#automation-framework">oauth2</a> authentication</li>
 </ul>
 </li>
 <li><a href="/docs/getting-further/authentication/session-handling/">session management</a> - all of the session management mechanisms supported by ZAP, including
 <ul>
-<li><a href="/docs/desktop/addons/authentication-helper/">autodetect</a> session management and verification</li>
+<li><a href="/docs/desktop/addons/authentication-helper/autodetect-session/">autodetect</a> session management and verification</li>
 <li><a href="/docs/desktop/addons/authentication-helper/session-header/#automation-framework">headers</a> session management</li>
 </ul>
 </li>
@@ -161,6 +162,7 @@ The framework is plugable and many of the existing add-ons have been enhanced to
 <li><a href="/docs/desktop/addons/automation-framework/job-ascanpolicy/">activeScan-policy</a> - defines an active scan policy</li>
 <li><a href="/docs/desktop/addons/alert-filters/automation/">alertFilter</a> - alert filter configuration, provided with the <a href="/docs/desktop/addons/alert-filters/">Alert Filters</a> add-on</li>
 <li><a href="/docs/desktop/addons/automation-framework/job-delay/">delay</a> - waits for a specified time or until a condition is met</li>
+<li><a href="/docs/desktop/addons/authentication-helper/automation/#job-diagnostics">diagnostics</a> - records authentication diagnostics, provided with the <a href="/docs/desktop/addons/authentication-helper/">Authentication Helper</a> add-on</li>
 <li><a href="/docs/desktop/addons/automation-framework/job-exitstatus/">exitStatus</a> - sets ZAP&rsquo;s exit code based on scan results</li>
 <li><a href="/docs/desktop/addons/import-export/automation/">export</a> - allows you to export messages and the Sites Tree, provided with the <a href="/docs/desktop/addons/import-export/">Import/Export</a> add-on</li>
 <li><a href="/docs/desktop/addons/graphql-support/automation/">graphql</a> - GraphQL schema import, provided with the <a href="/docs/desktop/addons/graphql-support/">GraphQL</a> add-on</li>
@@ -170,6 +172,7 @@ The framework is plugable and many of the existing add-ons have been enhanced to
 <li><a href="/docs/desktop/addons/mcp-integration/mcp-automation-config/">mcp-config</a> - configures the MCP server, provided with the <a href="/docs/desktop/addons/mcp-integration/">MCP Integration</a> add-on</li>
 <li><a href="/docs/desktop/addons/mcp-integration/mcp-automation-import/">mcp-import</a> - imports an external MCP server, provided with the <a href="/docs/desktop/addons/mcp-integration/">MCP Integration</a> add-on</li>
 <li><a href="/docs/desktop/addons/openapi-support/automation/">openapi</a> - OpenAPI definition import, provided with the <a href="/docs/desktop/addons/openapi-support/">OpenAPI</a> add-on</li>
+<li><a href="/docs/desktop/addons/parameters-add-on/automation/">params</a> - provides parameter data to other jobs, provided with the <a href="/docs/desktop/addons/parameters-add-on/">Params</a> add-on</li>
 <li><a href="/docs/desktop/addons/automation-framework/job-pscanconf/">passiveScan-config</a> - passive scan configuration</li>
 <li><a href="/docs/desktop/addons/automation-framework/job-pscanwait/">passiveScan-wait</a> - waits for the passive scanner to finish processing the current queue</li>
 <li><a href="/docs/desktop/addons/postman-support/automation/">postman</a> - Postman definition import, provided with the <a href="/docs/desktop/addons/postman-support/">Postman</a> add-on</li>
@@ -183,13 +186,13 @@ The framework is plugable and many of the existing add-ons have been enhanced to
 <li><a href="/docs/desktop/addons/soap-support/automation/">soap</a> - SOAP WSDL import, provided with the <a href="/docs/desktop/addons/soap-support/">SOAP</a> add-on</li>
 <li><a href="/docs/desktop/addons/automation-framework/job-spider/">spider</a> - runs the traditional spider, provided with the <a href="/docs/desktop/addons/spider/">Spider</a> add-on</li>
 <li><a href="/docs/desktop/addons/ajax-spider/automation/">spiderAjax</a> - runs the ajax spider, provided with the <a href="/docs/desktop/addons/ajax-spider/">Ajax Spider</a> add-on</li>
-<li><a href="/docs/desktop/addons/client-side-integration/automation/">spiderClient</a> - allows you to run the client spider</li>
+<li><a href="/docs/desktop/addons/client-side-integration/automation/">spiderClient</a> - allows you to run the client spider, provided with the <a href="/docs/desktop/addons/client-side-integration/">Client Side Integration</a> add-on</li>
 </ul>
 <p>For details of future changes planned see the <a href="https://github.com/zaproxy/zaproxy/issues/6461">tracker issue</a>.</p>
 
 <h3 id="updating-add-ons">Updating Add-ons <a class="header-link" href="#updating-add-ons"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h3>
 <p>The <a href="/docs/desktop/addons/automation-framework/job-addons/">addOns</a> job has been found to cause
-problems when updating add-ons which are defined in the current plan. This job has been depreciated and no longer does anything.</p>
+problems when updating add-ons which are defined in the current plan. This job has been deprecated and no longer does anything.</p>
 <p>You can use the standard ZAP <a href="/docs/desktop/cmdline/">command line</a> options with the AF <code>-autorun</code> option:</p>
 <ul>
 <li><code>-addoninstall &lt;addOnId&gt;</code> to install an add-on</li>
