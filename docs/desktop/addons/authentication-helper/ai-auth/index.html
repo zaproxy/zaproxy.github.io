@@ -393,6 +393,9 @@
                             <a href="/docs/desktop/addons/client-side-integration/pscan/">Client Side Integration - Passive Scan Rules</a>
                         </li>  
                         <li> 
+                            <a href="/docs/desktop/addons/client-side-integration/record-troubleshooting/">Client Side Integration - Troubleshooting Client Side Scripts</a>
+                        </li>  
+                        <li> 
                             <a href="/docs/desktop/addons/client-side-integration/record/">Client Side Integration</a>
                         </li>  
                         <li> 
@@ -708,7 +711,7 @@
                 <a href="/docs/desktop/addons/import-export/">Import/Export</a>
         <ul class="tree-branch">  
                         <li> 
-                            <a href="/docs/desktop/addons/import-export/automation/">Automation Framework Support</a>
+                            <a href="/docs/desktop/addons/import-export/automation/">Import/Export Automation Framework Support</a>
                         </li>  
                         <li> 
                             <a href="/docs/desktop/addons/import-export/sitestreeformat/">Sites Tree File Format</a>
@@ -2027,9 +2030,26 @@ or select next, repeating until it detects that login has succeeded or failed (o
 <pre tabindex="0"><code>      Set the domain dropdown to Project1 before clicking Next.
 </code></pre>
 <h2 id="converting-to-client-script-authentication">Converting to Client Script Authentication <a class="header-link" href="#converting-to-client-script-authentication"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
-<p>Running the LLM to drive a browser on every authentication attempt would be slow and unreliable (since it depends on a third-party service). Instead, this method is only intended to be used once to work out how to login to a given page: while it drives the browser it records every successful action, and on success it automatically builds a Zest script from those actions and switches the context to use <a href="/docs/desktop/addons/authentication-helper/client-script/">Client Script Authentication</a> with that script - which is then used for all subsequent (much faster and deterministic) authentication attempts.</p>
+<p>Running the LLM to drive a browser on every authentication attempt would be slow and unreliable (since it depends on a third-party service). Instead, this method is only intended to be used once to work out how to login to a given page: while it drives the browser it records every successful action, and on success it automatically builds a Zest script from those actions and switches the context to use <a href="/docs/desktop/addons/authentication-helper/client-script/">Client Script Authentication</a> with that script - which is then used for all subsequent (much faster and deterministic) authentication attempts. The script is used to log in straight away, if that fails the context is switched back to AI Assisted Authentication, so the next authentication attempt uses the LLM again rather than a script which does not work.</p>
 <p>If a script with the same name already exists (for example because AI Assisted Authentication was run before against the same login page) it is
 replaced.</p>
+
+<h2 id="diagnostics">Diagnostics <a class="header-link" href="#diagnostics"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
+<p>If the &ldquo;Diagnostics&rdquo; option is selected (in the method&rsquo;s options, via &ldquo;Record Diagnostics&rdquo; in the <a href="/docs/desktop/addons/authentication-helper/auth-tester/">Authentication Tester</a> dialog, or with the <code>diagnostics</code> parameter in the Automation Framework or API) then authentication diagnostics are recorded, in the same way as for <a href="/docs/desktop/addons/authentication-helper/browser-auth/">Browser Based Authentication</a>:</p>
+<ul>
+<li>A step for each turn, recorded after the LLM has replied, with a screenshot of the page and the HTTP messages sent by the browser.</li>
+<li>A step after every action the LLM asked for (including the actions that failed), with a screenshot and the element the action was performed on.</li>
+<li>An error step, if the LLM did not reply or its reply could not be understood.</li>
+<li>A step when the Zest script is generated, and the script itself.</li>
+</ul>
+<p>The prompts sent to the LLM and its replies are recorded as synthetic HTTP messages in each turn&rsquo;s step, so they can be seen in any version of the diagnostics UI, are included in the <a href="/docs/desktop/addons/authentication-helper/auth-report-json/">Authentication Report</a> with the other messages, and are added to the History tab when the diagnostics are imported:</p>
+<ul>
+<li>The request is a <code>POST</code> to the URL of the LLM provider, with the turn in the <code>X-ZAP-LLM-Turn</code> header. Its body contains the messages exactly as sent to the LLM, including the earlier messages of the conversation, each under a heading with its type (for example <code>=== SYSTEM ===</code>). The body is a plain text rendering of the messages, not the format the provider actually uses.</li>
+<li>The response contains the raw reply of the LLM, with the model, token counts and the state of the reply in <code>X-ZAP-LLM-*</code> headers. If the call to the LLM failed the response has the status code 999 and the reason in the body.</li>
+</ul>
+<p>The username and password are never sent to the LLM, including when shown in the page or in errors, they are replaced with the <code>{{username}}</code> and <code>{{password}}</code> placeholders, in any case and also when URL-encoded (for example, in the URL of the page). The password is replaced wherever it is, while the username is replaced only when not part of a longer word (for example, the username <code>user</code> is not replaced in <code>username</code>). Each authentication starts a new conversation with the LLM. Note that, as with the other authentication methods, the diagnostics of the steps record the values of the fields, including the password.</p>
+<p>The generated <a href="/docs/desktop/addons/authentication-helper/client-script/">Client Script Authentication</a> method inherits the &ldquo;Diagnostics&rdquo; option, so diagnostics continue to be
+recorded when the generated script is used.</p>
 
 <h2 id="automation-framework">Automation Framework <a class="header-link" href="#automation-framework"><svg class="fill-current o-60 hover-accent-color-light" height="22px" viewBox="0 0 24 24" width="22px" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg></a></h2>
 <p>AI Assisted Authentication can be configured in the environment section of an Automation Framework plan using:</p>
@@ -2040,6 +2060,7 @@ replaced.</p>
           browserId:                    # String, Browser Id to use, default: firefox-headless
           loginPageWait:                # Int, the time in seconds to wait after the login page has loaded, default: 5
           hint:                         # String, the free-text hint described above
+          diagnostics:                  # Bool, enables the recording of diagnostic data, default: false
 </code></pre><p>As with <a href="/docs/desktop/addons/authentication-helper/browser-auth/">Browser Based Authentication</a>, credentials are supplied under the user in the usual way:</p>
 <pre tabindex="0"><code>      credentials:
         username: …
@@ -2078,6 +2099,11 @@ the context&rsquo;s authentication method is explicitly reset back to <code>&quo
           <td><code>hint</code></td>
           <td>No</td>
           <td>The free-text hint described above.</td>
+      </tr>
+      <tr>
+          <td><code>diagnostics</code></td>
+          <td>No</td>
+          <td>Whether diagnostics should be recorded, default: false.</td>
       </tr>
   </tbody>
 </table>
